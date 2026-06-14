@@ -6,7 +6,7 @@ This portal features interactive, persona-adapted workspaces for Donors, Volunte
 
 ## 🚀 Live Demo
 Once deployed to GitHub Pages, the site is live at:
-**[https://my1220301.github.io/nayepankh-ai/](https://my1220301.github.io/nayepankh-ai/)**
+**[https://MAYANK-af.github.io/NAYEPANKH-AI-PORTAL/](https://MAYANK-af.github.io/NAYEPANKH-AI-PORTAL/)**
 
 ---
 
@@ -31,8 +31,8 @@ Since client-side browser requests to Google Gemini can hit CORS restrictions in
 
 1. Clone the repository and navigate to the directory:
    ```bash
-   git clone https://github.com/my1220301/nayepankh-ai.git
-   cd nayepankh-ai
+   git clone https://github.com/MAYANK-af/NAYEPANKH-AI-PORTAL.git
+   cd NAYEPANKH-AI-PORTAL
    ```
 2. Start the multi-threaded proxy server:
    ```bash
@@ -45,15 +45,12 @@ Since client-side browser requests to Google Gemini can hit CORS restrictions in
 
 ## 📦 How to Upload and Publish on GitHub Pages
 
-1. **Create an empty repository** on GitHub named `nayepankh-ai`.
-2. Link your local repository to GitHub and push:
+1. Link your local repository to GitHub and push:
    ```bash
-   git remote add origin https://github.com/my1220301/nayepankh-ai.git
-   git add README.md
-   git commit -m "Add README.md documentation"
+   git remote add origin https://github.com/MAYANK-af/NAYEPANKH-AI-PORTAL.git
    git push -u origin main
    ```
-3. **Enable GitHub Pages**:
+2. **Enable GitHub Pages**:
    * Go to your repository on GitHub.
    * Click on **Settings** -> **Pages** (in the left sidebar).
    * Under **Build and deployment**, set **Source** to `Deploy from a branch`.
