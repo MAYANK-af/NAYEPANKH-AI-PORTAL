@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NayePankh Foundation - AI-Powered Impact Hub</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;550;600;700&family=Outfit:wght@300;400;550;600;750;800&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="persona-explorer">
+    <!-- Background glow shapes -->
+    <div class="glow-bg-shape shape-1"></div>
+    <div class="glow-bg-shape shape-2"></div>
+    <div class="glow-bg-shape shape-3"></div>
+
+    <!-- WELCOME PERSONA MODAL -->
+    <div id="welcome-modal" class="modal-overlay active">
+        <div class="welcome-card glass-panel animate-fade-in">
+            <div class="welcome-header">
+                <div class="brand-logo-container">
+                    <!-- Custom wings SVG -->
+                    <svg class="wing-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M50 80 C60 60, 90 60, 95 30 C75 35, 60 45, 50 65 C40 45, 25 35, 5 30 C10 60, 40 60, 50 80 Z" fill="url(#wingGradient)" />
+                        <path d="M50 80 C55 68, 75 68, 80 45 C65 48, 55 55, 50 68 C45 55, 35 48, 20 45 C25 68, 45 68, 50 80 Z" fill="url(#wingGradientInner)" opacity="0.8" />
+                        <defs>
+                            <linearGradient id="wingGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="var(--accent-color)" />
+                                <stop offset="100%" stop-color="#818CF8" />
+                            </linearGradient>
+                            <linearGradient id="wingGradientInner" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#F472B6" />
+                                <stop offset="100%" stop-color="var(--accent-color)" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <h1>Welcome to <span class="brand-text">NayePankh</span></h1>
+                <p class="subtitle">Giving Wings to Hope & Innovation</p>
+                <p class="tagline">Select your journey to personalize this AI-powered experience.</p>
+            </div>
+
+            <div class="persona-grid">
+                <button class="persona-btn" onclick="selectPersona('donor')">
+                    <div class="persona-icon-wrapper donor-accent">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    </div>
+                    <h3>Support & Donate</h3>
+                    <p>Help fund education, health, and women empowerment initiatives.</p>
+                </button>
+
+                <button class="persona-btn" onclick="selectPersona('volunteer')">
+                    <div class="persona-icon-wrapper volunteer-accent">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm14 10v-2a4 4 0 0 0-3-3.87m-4-12a4 4 0 0 1 0 7.75"/></svg>
+                    </div>
+                    <h3>Volunteer / Intern</h3>
+                    <p>Apply skills, seek virtual internships, and plan fundraising campaigns.</p>
+                </button>
+
+                <button class="persona-btn" onclick="selectPersona('help')">
+                    <div class="persona-icon-wrapper help-accent">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2.5 3.19-2.5 5.5h20c0-2.31-1-4.24-2.5-5.5M12 2a5 5 0 1 0 0 10 5 5 0 1 0 0-10zm0 10.5c-4.14 0-7.5 1.79-7.5 4v1.5h15V16.5c0-2.21-3.36-4-7.5-4z"/></svg>
+                    </div>
+                    <h3>Seek Support</h3>
+                    <p>Find learning resources, self-defense workshops, and community aid.</p>
+                </button>
+
+                <button class="persona-btn" onclick="selectPersona('explorer')">
+                    <div class="persona-icon-wrapper explorer-accent">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10zM12 6v6l4 2"/></svg>
+                    </div>
+                    <h3>Just Explore</h3>
+                    <p>Learn about our initiatives, achievements, and technology integrations.</p>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN INTERFACE -->
+    <header class="app-header glass-panel sticky-header">
+        <div class="header-container">
+            <div class="logo-area" onclick="showWelcomeModal()">
+                <div class="header-logo-wings">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M50 80 C60 60, 90 60, 95 30 C75 35, 60 45, 50 65 C40 45, 25 35, 5 30 C10 60, 40 60, 50 80 Z" fill="var(--accent-color)" />
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <h2>NayePankh</h2>
+                    <span>FOUNDATION</span>
+                </div>
+            </div>
+
+            <!-- Persona Switcher -->
+            <div class="persona-dropdown-container">
+                <span class="persona-label">Perspective:</span>
+                <div class="persona-selector-wrapper">
+                    <select id="persona-select" onchange="changePersonaFromHeader(this.value)">
+                        <option value="explorer">🔍 General Explorer</option>
+                        <option value="donor">💖 Donor & Supporter</option>
+                        <option value="volunteer">🤝 Volunteer / Intern</option>
+                        <option value="help">🌱 Seek Support</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Header Controls -->
+            <div class="header-controls">
+                <button class="icon-btn-secondary" id="open-settings-btn" title="AI Settings">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                </button>
+                <div class="api-indicator" id="api-status-indicator" title="Gemini API Status">
+                    <span class="indicator-dot"></span>
+                    <span class="indicator-text">Simulation Mode</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard-layout">
+        <!-- Hero section with responsive introduction -->
+        <section class="dashboard-hero glass-panel">
+            <div class="hero-content">
+                <span class="badge" id="hero-badge">NGO INITIATIVE</span>
+                <h1 id="hero-title">Giving <span class="gradient-text">Wings</span> to the Underprivileged</h1>
+                <p id="hero-desc">Explore how NayePankh Foundation is using innovative technology and community campaigns to uplift society. Select an AI tool below to calculate your direct impact, design a volunteer plan, or generate a campaign story.</p>
+                
+                <div class="info-metrics">
+                    <div class="metric-card">
+                        <h3>10,000+</h3>
+                        <p>Lives Impacted</p>
+                    </div>
+                    <div class="metric-card">
+                        <h3>500+</h3>
+                        <p>Active Interns</p>
+                    </div>
+                    <div class="metric-card">
+                        <h3>100%</h3>
+                        <p>Transparency (80G/12A)</p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-interactive">
+                <!-- Quick AI Status Box -->
+                <div class="ai-status-card">
+                    <div class="card-glow"></div>
+                    <div class="status-header">
+                        <svg class="ai-pulse-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                        <h4>PankhAI Insights</h4>
+                    </div>
+                    <p id="persona-insight-text">Welcome! Pick a portal perspective above. We've customized this hub for you. How can our AI assist your mission today?</p>
+                    <div class="status-footer">
+                        <button class="btn-primary btn-sm" onclick="scrollToElement('#ai-playground')">Launch AI Playgrounds</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Persona Highlight Banners (Dynamic injection placeholder) -->
+        <section class="persona-highlight-banner" id="persona-banner">
+            <!-- Dynamic styling handled by JS -->
+        </section>
+
+        <!-- MAIN AI PLAYGROUNDS / TABS -->
+        <section class="ai-playground-section" id="ai-playground">
+            <div class="section-header">
+                <span class="pre-title">AI WORKSPACE</span>
+                <h2>Integrated AI Tools</h2>
+                <p>Use these AI features to discover resources, plan your contribution, or evaluate charity outcomes.</p>
+            </div>
+
+            <!-- Tabs buttons -->
+            <div class="tabs-header glass-panel">
+                <button class="tab-btn active" id="tab-btn-calculator" data-tab="calculator" onclick="switchTab('calculator')">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/><line x1="9" y1="5" x2="9" y2="5"/></svg>
+                    <span>Impact Calculator</span>
+                </button>
+                <button class="tab-btn" id="tab-btn-planner" data-tab="planner" onclick="switchTab('planner')">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    <span>Volunteer/Intern Planner</span>
+                </button>
+                <button class="tab-btn" id="tab-btn-matcher" data-tab="matcher" onclick="switchTab('matcher')">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"/><path d="M12 8v4l3 3"/></svg>
+                    <span>Campaign & Story Matcher</span>
+                </button>
+            </div>
+
+            <!-- Tabs Content Area -->
+            <div class="tabs-content">
+                <!-- 1. IMPACT CALCULATOR TAB -->
+                <div class="tab-panel active glass-panel" id="tab-calculator">
+                    <div class="panel-layout">
+                        <div class="panel-form">
+                            <h3>Calculate Your Giving Impact</h3>
+                            <p class="panel-desc">See exactly how your contributions translate to food, education, and welfare resources. AI drafts a custom beneficiary story for your donation tier.</p>
+                            
+                            <div class="form-group">
+                                <label for="cause-select">Target Cause</label>
+                                <select id="cause-select" class="form-control">
+                                    <option value="education">🎒 Children's Holistic Education</option>
+                                    <option value="nutrition">🍲 Nutrition & Food Security Drive</option>
+                                    <option value="empowerment">👩 Women Skill Development & Empowerment</option>
+                                    <option value="health">🩺 Healthcare & Hygiene Kits</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="donation-range">Contribution Amount (INR)</label>
+                                <div class="slider-wrapper">
+                                    <input type="range" id="donation-range" min="500" max="50000" step="500" value="5000" oninput="updateDonationInput(this.value)">
+                                    <div class="input-prefix-container">
+                                        <span class="currency-prefix">₹</span>
+                                        <input type="number" id="donation-amount" min="100" value="5000" oninput="updateDonationSlider(this.value)">
+                                    </div>
+                                </div>
+                                <div class="amount-hints">
+                                    <button class="hint-pill" onclick="setDonation(1000)">₹1,000</button>
+                                    <button class="hint-pill" onclick="setDonation(5000)">₹5,000</button>
+                                    <button class="hint-pill" onclick="setDonation(15000)">₹15,000</button>
+                                    <button class="hint-pill" onclick="setDonation(30000)">₹30,000</button>
+                                </div>
+                            </div>
+
+                            <button class="btn-primary" onclick="generateImpactAnalysis()">
+                                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                                <span>Analyze Impact with AI</span>
+                            </button>
+                        </div>
+                        <div class="panel-results">
+                            <div class="results-placeholder" id="calculator-placeholder">
+                                <div class="placeholder-icon">🌱</div>
+                                <h4>Ready for Evaluation</h4>
+                                <p>Select a cause and donation amount, then click 'Analyze Impact' to view AI-generated projections.</p>
+                            </div>
+                            <div class="results-display hidden" id="calculator-results">
+                                <div class="impact-metrics-grid">
+                                    <div class="impact-metric">
+                                        <span class="val" id="calc-metric-val">10</span>
+                                        <span class="lbl" id="calc-metric-lbl">Children Taught</span>
+                                    </div>
+                                    <div class="impact-metric">
+                                        <span class="val" id="calc-metric-duration">3 Months</span>
+                                        <span class="lbl">Sustained Support</span>
+                                    </div>
+                                </div>
+                                <div class="letter-preview glass-panel">
+                                    <div class="letter-header">
+                                        <span class="letter-stamp">Verified Impact</span>
+                                        <h5>PankhAI Projections & Letter</h5>
+                                    </div>
+                                    <div class="letter-body" id="calc-letter-text">
+                                        <!-- Dynamically generated letter -->
+                                    </div>
+                                    <div class="letter-footer">
+                                        <p>NayePankh Foundation campaigns are 80G tax-exempted. Every rupee helps.</p>
+                                    </div>
+                                </div>
+                                <div class="button-group">
+                                    <button class="btn-secondary btn-sm" onclick="copyImpactResult('calculator')">
+                                        Copy Letter
+                                    </button>
+                                    <button class="btn-primary btn-sm" onclick="openCertificateModal('donor')">
+                                        Claim AI Certificate
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. VOLUNTEER PLANNER TAB -->
+                <div class="tab-panel glass-panel" id="tab-planner">
+                    <div class="panel-layout">
+                        <div class="panel-form">
+                            <h3>AI Volunteer & Intern Planner</h3>
+                            <p class="panel-desc">Design a customized volunteer action roadmap. Input your skills, interests, and weekly commitment, and our AI will draft a weekly plan tailored to NayePankh's activities.</p>
+                            
+                            <div class="form-group">
+                                <label>Your Skill Sets (Select all that apply)</label>
+                                <div class="skills-multi-select">
+                                    <label class="checkbox-pill">
+                                        <input type="checkbox" name="volunteer-skills" value="Teaching & Mentorship" checked>
+                                        <span>🎒 Teaching</span>
+                                    </label>
+                                    <label class="checkbox-pill">
+                                        <input type="checkbox" name="volunteer-skills" value="Fundraising & Advocacy">
+                                        <span>📢 Fundraising</span>
+                                    </label>
+                                    <label class="checkbox-pill">
+                                        <input type="checkbox" name="volunteer-skills" value="Social Media & Content Creation">
+                                        <span>📱 Social Media</span>
+                                    </label>
+                                    <label class="checkbox-pill">
+                                        <input type="checkbox" name="volunteer-skills" value="Web Dev & IT Support">
+                                        <span>💻 Tech & IT</span>
+                                    </label>
+                                    <label class="checkbox-pill">
+                                        <input type="checkbox" name="volunteer-skills" value="Event Coordination & Logistics">
+                                        <span>🎈 Events</span>
+                                    </label>
+                                    <label class="checkbox-pill">
+                                        <input type="checkbox" name="volunteer-skills" value="Graphic Design & Video Editing">
+                                        <span>🎨 Art & Design</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="commitment-select">Commitment Per Week</label>
+                                <select id="commitment-select" class="form-control">
+                                    <option value="2-4 hours">2-4 Hours (Micro-Volunteering)</option>
+                                    <option value="5-10 hours" selected>5-10 Hours (Standard Volunteer)</option>
+                                    <option value="15-20 hours">15-20 Hours (Active Intern / Remote Leader)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="volunteer-focus">Area of Interest / Learning Goal</label>
+                                <input type="text" id="volunteer-focus" class="form-control" placeholder="e.g., Want to build leadership skills, teach basic math, or write posts" value="Help coordinate rural education camps and share stories">
+                            </div>
+
+                            <button class="btn-primary" onclick="generateVolunteerPlan()">
+                                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10zM12 6v6l4 2"/></svg>
+                                <span>Create Custom Schedule</span>
+                            </button>
+                        </div>
+                        <div class="panel-results">
+                            <div class="results-placeholder" id="planner-placeholder">
+                                <div class="placeholder-icon">📅</div>
+                                <h4>Draft Your Curriculum</h4>
+                                <p>Select your skills and commitment level to generate an AI-tailored volunteer schedule aligning with NayePankh's activities.</p>
+                            </div>
+                            <div class="results-display hidden" id="planner-results">
+                                <h4>Your Personalized Action Plan</h4>
+                                <div class="plan-timeline" id="planner-timeline-output">
+                                    <!-- Dynamic Timeline output -->
+                                </div>
+                                <div class="button-group">
+                                    <button class="btn-secondary btn-sm" onclick="copyImpactResult('planner')">
+                                        Copy Plan
+                                    </button>
+                                    <button class="btn-primary btn-sm" onclick="openCertificateModal('volunteer')">
+                                        Claim Certificate
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. STORY & CAMPAIGN MATCHER TAB -->
+                <div class="tab-panel glass-panel" id="tab-matcher">
+                    <div class="panel-layout">
+                        <div class="panel-form">
+                            <h3>AI Campaign & Story Generator</h3>
+                            <p class="panel-desc">Provide your creative ideas or topics you are passionate about, and our AI will build a matching NayePankh campaign proposal or tell an inspiring beneficiary success story.</p>
+                            
+                            <div class="form-group">
+                                <label for="story-topic">Focus Segment</label>
+                                <select id="story-topic" class="form-control">
+                                    <option value="slum-education">🎓 Street & Slum Children Education</option>
+                                    <option value="women-livelihood">🧵 Skill Training & Livelihood for Underprivileged Women</option>
+                                    <option value="winter-relief">🧣 Winter Relief & Blanket Distribution</option>
+                                    <option value="disaster-meals">🍲 Food Security & Meal Drives in Rural Areas</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="story-details">Add Your Ideas / Key Phrases</label>
+                                <textarea id="story-details" class="form-control" rows="4" placeholder="Enter key phrases or concepts you want the story to center around (e.g. teaching coding in digital classrooms, providing sewing machines to single mothers, warm clothes during winter cold waves...)">Digital literacy in village schools, building confidence, empowering girls</textarea>
+                            </div>
+
+                            <button class="btn-primary" onclick="generateCampaignStory()">
+                                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3zm0 0l-7-7-3 3 7 7 3-3zm0-10L5 14M2 22l1.5-5.5L9 22H2z"/></svg>
+                                <span>Generate Narrative</span>
+                            </button>
+                        </div>
+                        <div class="panel-results">
+                            <div class="results-placeholder" id="matcher-placeholder">
+                                <div class="placeholder-icon">📖</div>
+                                <h4>Awaiting Inspiration</h4>
+                                <p>Provide details and pick a segment to co-create an AI-narrated story representing the NayePankh Foundation's impact.</p>
+                            </div>
+                            <div class="results-display hidden" id="matcher-results">
+                                <div class="story-panel glass-panel">
+                                    <div class="story-header">
+                                        <span class="story-tag">Campaign Focus</span>
+                                        <h5 id="story-title-display">Empowering Tomorrow</h5>
+                                    </div>
+                                    <div class="story-body" id="story-text-display">
+                                        <!-- Story content -->
+                                    </div>
+                                </div>
+                                <button class="btn-secondary btn-sm full-width" onclick="copyImpactResult('matcher')">
+                                    Copy Story Content
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PERSONA ADAPTIVE GRID SECTIONS (Highlights depending on selected Persona) -->
+        <section class="persona-specific-section glass-panel" id="persona-showcase">
+            <div class="showcase-header">
+                <h3 id="showcase-title">Core Initiatives</h3>
+                <p id="showcase-desc">Below are the vital campaigns NayePankh conducts on the ground to support communities.</p>
+            </div>
+            <div class="cards-grid" id="showcase-grid">
+                <!-- Dynamically loaded cards -->
+            </div>
+        </section>
+    </main>
+
+    <!-- FLOATING PANKHAI CHAT INTERFACE -->
+    <div class="chat-widget-container" id="chat-widget">
+        <!-- Floating chat trigger button -->
+        <button class="chat-trigger-btn glass-panel" onclick="toggleChat()" id="chat-trigger" title="Chat with PankhAI">
+            <div class="chat-badge hidden" id="chat-unread">1</div>
+            <svg class="chat-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <svg class="close-icon hidden" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <span class="btn-label">PankhAI Chat</span>
+        </button>
+
+        <!-- Chat window -->
+        <div class="chat-window glass-panel hidden" id="chat-window">
+            <div class="chat-header">
+                <div class="chat-header-info">
+                    <div class="chat-avatar">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                    </div>
+                    <div>
+                        <h4>PankhAI Assistant</h4>
+                        <span id="chat-subtitle">Personalized Advisor</span>
+                    </div>
+                </div>
+                <div class="chat-header-actions">
+                    <button class="icon-btn-sm" onclick="clearChat()" title="Reset chat">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0 1 16.138 21H7.862a2 2 0 0 1-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v3M4 7h16"/></svg>
+                    </button>
+                    <button class="icon-btn-sm" onclick="toggleChat()" title="Close chat">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chat messages stream -->
+            <div class="chat-messages" id="chat-messages-container">
+                <!-- Messages inserted by JS -->
+            </div>
+
+            <!-- Chat prompt pills -->
+            <div class="chat-suggestions" id="chat-suggestions-container">
+                <!-- Populated dynamically -->
+            </div>
+
+            <!-- Chat input form -->
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Ask PankhAI about NayePankh..." onkeypress="handleChatKeyPress(event)">
+                <button class="chat-send-btn" onclick="sendChatMessage()">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CERTIFICATE MODAL -->
+    <div id="certificate-modal" class="modal-overlay">
+        <div class="certificate-wrapper glass-panel animate-fade-in">
+            <button class="close-modal-btn" id="close-certificate-btn" onclick="closeCertificateModal()">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+            
+            <!-- Printable Certificate Area -->
+            <div class="certificate-print-area" id="certificate-print-area">
+                <div class="certificate-border">
+                    <div class="certificate-inner-border">
+                        <div class="cert-header">
+                            <div class="cert-logo-wings">
+                                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M50 80 C60 60, 90 60, 95 30 C75 35, 60 45, 50 65 C40 45, 25 35, 5 30 C10 60, 40 60, 50 80 Z" fill="#F59E0B" />
+                                </svg>
+                            </div>
+                            <h3>NayePankh Foundation</h3>
+                            <span>OFFICIAL CERTIFICATE OF APPRECIATION</span>
+                        </div>
+                        
+                        <div class="cert-title">
+                            <h2>SOCIAL IMPACT HONOUR</h2>
+                        </div>
+                        
+                        <div class="cert-body">
+                            <p class="cert-text-present">This certificate is proudly presented to</p>
+                            <div class="cert-recipient-name">
+                                <input type="text" id="cert-name-input" value="Distinguished Patron" placeholder="Enter Your Full Name" oninput="updateCertDisplayName(this.value)">
+                                <span class="cert-name-display" id="cert-name-display">Distinguished Patron</span>
+                            </div>
+                            <p class="cert-description" id="cert-description-text">
+                                For their exceptional contribution towards NayePankh Foundation, directly sponsoring health, nutrition, or educational campaigns to uplift underprivileged children.
+                            </p>
+                        </div>
+                        
+                        <div class="cert-footer">
+                            <div class="cert-sign">
+                                <div class="signature-line">Prashant Shukla</div>
+                                <span class="sign-label">Founder & President</span>
+                            </div>
+                            <div class="cert-seal">
+                                <div class="seal-circle">
+                                    <span>80G/12A</span>
+                                    <span>APPROVED</span>
+                                </div>
+                            </div>
+                            <div class="cert-sign">
+                                <div class="signature-line" id="cert-date-text">June 14, 2026</div>
+                                <span class="sign-label">Date of Issuance</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="cert-modal-actions">
+                <p class="print-instruction">Enter your name above, then print/save as PDF.</p>
+                <button class="btn-primary" onclick="printCertificate()">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                    <span>Print / Save PDF</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SETTINGS MODAL (Gemini API Configuration) -->
+    <div id="settings-modal" class="modal-overlay">
+        <div class="settings-card glass-panel animate-fade-in">
+            <div class="settings-header">
+                <h3>AI Configuration Panel</h3>
+                <button class="close-modal-btn" id="close-settings-btn">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <div class="settings-body">
+                <p>NayePankh AI runs in <strong>Local Simulation Mode</strong> by default. To experience live LLM responses, add your Google Gemini API key below. The key remains stored solely inside your browser local storage.</p>
+                
+                <div class="form-group">
+                    <label for="gemini-key-input">Gemini API Key</label>
+                    <div class="password-input-wrapper">
+                        <input type="password" id="gemini-key-input" class="form-control" placeholder="AIzaSy...">
+                        <button class="toggle-password-btn" onclick="toggleApiKeyVisibility()">Show</button>
+                    </div>
+                    <span class="input-hint">Get a key from the Google AI Studio console.</span>
+                </div>
+
+                <div class="settings-actions">
+                    <button class="btn-secondary" onclick="clearApiKey()">Remove Key</button>
+                    <button class="btn-primary" onclick="saveApiKey()">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICATION SYSTEM -->
+    <div class="notification-container" id="notification-box"></div>
+
+    <!-- FOOTER -->
+    <footer class="app-footer glass-panel">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="logo-area">
+                    <svg class="footer-logo-wings" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="30" height="30">
+                        <path d="M50 80 C60 60, 90 60, 95 30 C75 35, 60 45, 50 65 C40 45, 25 35, 5 30 C10 60, 40 60, 50 80 Z" fill="var(--accent-color)" />
+                    </svg>
+                    <h4>NayePankh Foundation</h4>
+                </div>
+                <p>NayePankh Foundation is a government-registered NGO (registered under the Uttar Pradesh government, India) working to improve conditions for street children, rural communities, and marginalized women.</p>
+            </div>
+            <div class="footer-links">
+                <h5>Our focus</h5>
+                <ul>
+                    <li><a href="#" onclick="selectPersona('donor'); switchTab('calculator'); scrollToElement('#ai-playground'); return false;">Impact Analysis</a></li>
+                    <li><a href="#" onclick="selectPersona('volunteer'); switchTab('planner'); scrollToElement('#ai-playground'); return false;">Internship Portals</a></li>
+                    <li><a href="#" onclick="selectPersona('donor'); switchTab('calculator'); scrollToElement('#ai-playground'); return false;">Donation Drives</a></li>
+                    <li><a href="#" onclick="selectPersona('help'); switchTab('matcher'); scrollToElement('#ai-playground'); return false;">Community Resources</a></li>
+                </ul>
+            </div>
+            <div class="footer-tax">
+                <h5>Certifications</h5>
+                <p>Tax Exemptions: <strong>12A & 80G Approved</strong></p>
+                <p>All contributions directly fund grassroot educational drives, food supply camps, and hygiene resource distributions.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 NayePankh Foundation AI Hub. Designed for social innovation.</p>
+        </div>
+    </footer>
+
+    <!-- Main Logic Script -->
+    <script src="app.js"></script>
+</body>
+</html>
